@@ -5,6 +5,8 @@
 Version **1.2.1** · Tested with Fusion **2703.1.20** (Windows) ·
 [Download](https://github.com/FractalBubble/fusion-local-projects/releases/latest)
 
+This fork adds features that may not be present in the upstream release archive linked above. To install this version, download this repository's `main` branch and use its `LocalProjects` folder.
+
 An add-in for Autodesk Fusion 360 that replaces the cloud hub with a plain folder
 on disk. Built for offline, air-gapped and portable setups: create, open and save
 `.f3d` locally, export `.stl` for FDM, keep versions with forks and ZIP backups.
@@ -31,8 +33,7 @@ on disk. Built for offline, air-gapped and portable setups: create, open and sav
 
 ## Installation
 
-1. Download `LocalProjects-1.2.1.zip` from [Releases](https://github.com/FractalBubble/fusion-local-projects/releases/latest) and
-   unpack it.
+1. On this fork's GitHub page, select `main`, choose **Code → Download ZIP**, and unpack the archive.
 2. Close Fusion.
 3. Copy the `LocalProjects` folder into the add-ins folder:
    - portable build:  
@@ -72,6 +73,8 @@ Notes:
 ## Projects and extras
 
 - The project tree shows folders and files; double-click an F3D to open it.
+- **Show empty folders** reveals folders without supported files, so they can be selected as destinations for new projects. It is off by default and refreshes the tree immediately.
+- **Collapse folders / Expand folders** controls all first-level folders. The selected mode persists between launches; nested folders are controlled separately.
 - **New project** creates a document and an `.f3d` in the selected folder.
 - **Fork** keeps the previous version; **ZIP backup** stores the whole project
   folder in `<projects root>\_backups`.
@@ -109,6 +112,3 @@ own risk; make sure your use complies with your Fusion license.
 ## License
 
 MIT — see [LICENSE](LICENSE).
-# Showing empty folders
-
-The “Show empty folders” checkbox immediately refreshes the tree and saves `show_empty_folders` in `settings.json`. It is off by default. Folders without supported files are considered empty.
