@@ -6,5 +6,6 @@
   "open_palette_on_startup": true,
   "start_with_local_design": true,
   "max_scan_depth": 6,
+  "show_empty_folders": false,
   "ui_language": "en"
 }

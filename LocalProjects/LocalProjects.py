@@ -52,6 +52,7 @@ DEFAULTS = {
     'open_palette_on_startup': True,
     'start_with_local_design': True,
     'max_scan_depth': 6,
+    'show_empty_folders': False,
     'ui_language': 'en',
 }
 
@@ -655,7 +656,7 @@ def _scan_tree(root):
             if is_dir:
                 if depth < max_depth:
                     child = walk(e.path, depth + 1)
-                    if child['dirs'] or child['files']:
+                    if _state['settings'].get('show_empty_folders', False) or child['dirs'] or child['files']:
                         node['dirs'].append(child)
             else:
                 base, ext = os.path.splitext(e.name)
@@ -823,7 +824,8 @@ def _action(name, data):
             settings['ui_language'] = value if value in I18N else 'en'
             _save_settings()
         elif key in ('auto_stl_on_save', 'auto_step_on_save', 'take_over_save',
-                     'open_palette_on_startup', 'start_with_local_design'):
+                     'open_palette_on_startup', 'start_with_local_design',
+                     'show_empty_folders'):
             settings[key] = bool(data.get('value'))
             _save_settings()
         return _payload()

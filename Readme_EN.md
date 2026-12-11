@@ -109,3 +109,6 @@ own risk; make sure your use complies with your Fusion license.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+# Showing empty folders
+
+The “Show empty folders” checkbox immediately refreshes the tree and saves `show_empty_folders` in `settings.json`. It is off by default. Folders without supported files are considered empty.

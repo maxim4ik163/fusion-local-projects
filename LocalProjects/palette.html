@@ -181,6 +181,7 @@
     <button id="newFolder" data-i18n="new_folder">New folder</button>
     <div class="path" id="selFolder"></div>
     <div style="border-top:1px solid var(--line); padding-top:8px; display:flex; flex-direction:column; gap:6px;">
+      <label class="check"><input type="checkbox" id="showEmpty"> <span data-i18n="chk_empty">Show empty folders</span></label>
       <label class="check"><input type="checkbox" id="autoStl"> <span data-i18n="chk_stl">STL next to F3D on save</span></label>
       <label class="check"><input type="checkbox" id="autoStep"> <span data-i18n="chk_step">STEP (.stp) next to F3D on save</span></label>
       <label class="check"><input type="checkbox" id="takeover"> <span data-i18n="chk_cloud">Block cloud saves (local export)</span></label>
@@ -233,6 +234,7 @@ const I18N = {
     new_folder: "New folder",
     folder_prefix: "Folder: ",
     chk_stl: "STL next to F3D on save",
+    chk_empty: "Show empty folders",
     chk_step: "STEP (.stp) next to F3D on save",
     chk_cloud: "Block cloud saves (local export)",
     chk_palette: "Open palette on startup",
@@ -278,6 +280,7 @@ const I18N = {
     new_folder: "Новая папка",
     folder_prefix: "Папка: ",
     chk_stl: "STL рядом с F3D при сохранении",
+    chk_empty: "Показывать пустые папки",
     chk_step: "STEP (.stp) рядом с F3D при сохранении",
     chk_cloud: "Блокировать облачные сохранения (экспорт локально)",
     chk_palette: "Открывать панель при старте",
@@ -418,6 +421,7 @@ function render(st) {
     ? st.root_raw : (st.root || "");
   if (document.activeElement !== $("rootPath")) $("rootPath").value = shownRoot;
   $("autoStl").checked = !!st.settings.auto_stl_on_save;
+  $("showEmpty").checked = !!st.settings.show_empty_folders;
   $("autoStep").checked = !!st.settings.auto_step_on_save;
   $("takeover").checked = !!st.settings.take_over_save;
   $("openOnStart").checked = !!st.settings.open_palette_on_startup;
@@ -439,8 +443,7 @@ function render(st) {
   $("selFolder").textContent = tr("folder_prefix")
     + relToRoot(selectedFolder || st.root);
 
-  // Show the first level of project folders expanded, so F3D/STL/STEP rows
-  // are visible right away. Only once; later expand/collapse is user's.
+  // Expand the first level on initial load.
   if (!autoExpanded && st.tree) {
     (st.tree.dirs || []).forEach(d => expanded.add(d.path));
     autoExpanded = true;
@@ -592,6 +595,9 @@ $("newFolder").addEventListener("click", () => {
 
 $("autoStl").addEventListener("change", (e) => {
   call("set_setting", { key: "auto_stl_on_save", value: e.target.checked }, "");
+});
+$("showEmpty").addEventListener("change", (e) => {
+  call("set_setting", { key: "show_empty_folders", value: e.target.checked }, tr("refreshed"));
 });
 $("autoStep").addEventListener("change", (e) => {
   call("set_setting", { key: "auto_step_on_save", value: e.target.checked }, "");
