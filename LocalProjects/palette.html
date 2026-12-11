@@ -169,7 +169,10 @@
 
 <div class="split">
   <div class="col tree">
-    <div class="head" data-i18n="projects">Projects</div>
+    <div class="row" style="justify-content:space-between; padding-right:8px;">
+      <div class="head" data-i18n="projects">Projects</div>
+      <button id="toggleFirstLevel" type="button"></button>
+    </div>
     <div id="tree"></div>
   </div>
   <div class="col side">
@@ -227,6 +230,8 @@ const I18N = {
     reveal_title: "Show in explorer",
     hint: "Ctrl+S saves the .f3d to the project folder (+ STL/STEP if enabled). f3d also binds the file for Fusion itself.",
     projects: "Projects",
+    expand_all: "Expand folders",
+    collapse_all: "Collapse folders",
     name_label: "Name",
     name_placeholder: "new part",
     new_project: "New project",
@@ -272,6 +277,8 @@ const I18N = {
     reveal_title: "Показать в проводнике",
     hint: "Ctrl+S сохраняет .f3d в папку проекта (+ STL/STEP, если включены). f3d дополнительно привязывает файл к Fusion.",
     projects: "Проекты",
+    expand_all: "Развернуть папки",
+    collapse_all: "Свернуть папки",
     name_label: "Имя",
     name_placeholder: "новая деталь",
     new_project: "Новый проект",
@@ -442,9 +449,12 @@ function render(st) {
   // Show the first level of project folders expanded, so F3D/STL/STEP rows
   // are visible right away. Only once; later expand/collapse is user's.
   if (!autoExpanded && st.tree) {
-    (st.tree.dirs || []).forEach(d => expanded.add(d.path));
+    if (st.settings.expand_first_level !== false) {
+      (st.tree.dirs || []).forEach(d => expanded.add(d.path));
+    }
     autoExpanded = true;
   }
+  $("toggleFirstLevel").textContent = tr(st.settings.expand_first_level !== false ? "collapse_all" : "expand_all");
 
   renderTree(st);
 }
@@ -549,6 +559,15 @@ $("applyRoot").addEventListener("click", () => {
 });
 
 $("refresh").addEventListener("click", () => call("state", {}, tr("refreshed")));
+
+$("toggleFirstLevel").addEventListener("click", () => {
+  if (!STATE || !STATE.tree || busy) return;
+  const shouldExpand = STATE.settings.expand_first_level === false;
+  (STATE.tree.dirs || []).forEach(d => {
+    if (shouldExpand) expanded.add(d.path); else expanded.delete(d.path);
+  });
+  call("set_setting", { key: "expand_first_level", value: shouldExpand }, "");
+});
 
 $("openRoot").addEventListener("click", () => {
   call("reveal", { path: (STATE && STATE.root) || $("rootPath").value.trim() });
